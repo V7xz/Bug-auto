@@ -1,0 +1,32 @@
+-- ===== DEBUG SCRIPT =====
+-- Jalankan script ini, lalu dekati NPC dan buka dialog manual
+-- Lihat output console untuk struktur GUI yang tepat
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Print struktur lengkap semua GUI setiap 2 detik
+local function printAllGUI()
+    print("\n========== GUI SCAN ==========")
+    for _, gui in pairs(LocalPlayer.PlayerGui:GetChildren()) do
+        print("GUI: [" .. gui.ClassName .. "] " .. gui.Name)
+        for _, obj in pairs(gui:GetDescendants()) do
+            if obj:IsA("TextButton") or obj:IsA("ImageButton") or obj:IsA("TextLabel") or obj:IsA("Frame") then
+                local txt = ""
+                if obj:IsA("TextButton") or obj:IsA("TextLabel") then
+                    txt = " | Text='" .. (obj.Text or "") .. "'"
+                end
+                local vis = " | Vis=" .. tostring(obj.Visible)
+                local path = obj:GetFullName():gsub("Players%." .. LocalPlayer.Name .. "%.PlayerGui%.", "")
+                print("  " .. obj.ClassName .. " | " .. path .. txt .. vis)
+            end
+        end
+    end
+    print("==============================\n")
+end
+
+-- Scan setiap 2 detik
+while true do
+    task.wait(2)
+    printAllGUI()
+end
